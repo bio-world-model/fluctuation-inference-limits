@@ -1,0 +1,23 @@
+test,passed,detail
+Theorem 1 gauge family satisfies JC + CJ^T = -Q,True,worst relative residual 2.52e-15
+Remark S2.2: every gauge member is Hurwitz when Q > 0,True,0/200 violations
+Corollary S2.3: tr J constant on the gauge family,True,spread 4.44e-16
+Corollary S2.3: tr(J^2) equals the sum of squared eigenvalues,True,worst deviation 1.78e-15
+Corollary S2.3: tr(J^2) non-constant on the gauge family,True,spread 196.923
+Remark S2.4 (positive control): reversible J gives A = 0 and JQ symmetric,True,worst residual 9.93e-14
+Remark S2.4 (negative control): non-zero gauge gives A != 0 and JQ asymmetric,True,
+Remark S2.4 (feed-forward control): A != 0 and JQ asymmetric with no cycle,True,"|A| = 0.2357, ||JQ - (JQ)^T|| = 1.4142"
+Corollary S4.3: anisotropic commuting Q gives C^-1 = aL + bI,True,residual 9.52e-15
+"Proposition S3.1: A = 0 gives a real, strictly negative spectrum",True,
+Theorem S6.3: reversible fixed-Q ordering never violated,True,0/200 violations
+Proposition S5.1: J = Log(R(tau) C^-1)/tau inside the frequency window,True,worst relative error 5.10e-15
+"Remark S5.2: aliased pair shares C, Q and R(tau)",True,worst deviation 4.46e-14
+Proposition S7.1(a): T12 = 0 gives autonomy irrespective of Q12,True,deviation 0.00e+00
+Proposition S7.1(b): T12 != 0 with Q12 = -T12 C_z still closes,True,max autocovariance error 4.44e-16
+"Proposition S7.1(b): the same system has Cov(m,z) = 0",True,C_mz = 0.00e+00
+Remark S7.5(i): normal 2x2 block is rotation invariant,True,worst deviation 3.51e-16
+Real Schur form: J U_r = U_r T_r + U_perp T_21 with T_21 = 0 above,True,||T_21|| = 0.00e+00
+"Main-text Eq. (8), Proposition S8.1: F_obs = (1-p) + p F_latent under binomial thinning",True,|difference| = 0.0015
+"Note S7 convention: blocks slowest first, b1 >= b2 > 0, one sign per block",True,0/300 violations
+W3 motif: monomolecular network has C = diag(x*) (Poisson product form),True,max deviation 4.97e-14
+Proposition S8.1: corrected thinned moments recover C and R(tau),True,"relative errors 0.009, 0.033"

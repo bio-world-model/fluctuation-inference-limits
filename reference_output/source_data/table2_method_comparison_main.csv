@@ -1,0 +1,12 @@
+approach,dynamical_input,identifiable_output,principal_limitation
+Equal-time inverse Jacobian,C,Restricted combinations of J; tr J but not the spectrum,"Gauge non-identifiability (main-text Theorem 1); with Q unknown, tr J is not identified either"
+Lagged OU inference,"C, R(tau)",Local effective generator; Q by the Lyapunov equation,Aliasing above the Nyquist limit of the lag (C8); hidden states
+Unpaired cross-sectional covariance,"C(t1), C(t2)","Local generator, up to the composition assumption",Confounds within-cell relaxation with composition change (Note S6); needs a calibrated lag
+Metabolic labeling,Labeled fraction,Absolute synthesis and degradation rates,Analog toxicity; conversion efficiency
+RNA-velocity Jacobian,"C, M","Local drift or Jacobian, up to the velocity model",Correlated state and velocity error; time units; preprocessing sensitivity
+Precision-matrix topology,none,Conditional-dependence graph,Requires a justified relation between noise and topology (Corollary S4.3)
+Bursting-model fitting,none,Burst frequency and size,Identifiability (Gu et al. 2025); capture bias (Tang et al. 2023; Fu et al. 2022)
+Master-equation inference,none,Kinetic rates; promoter-state number,State-space size; the observation model must enter the likelihood
+Perturbation screens,Response to intervention,Interventional effects; causal edges,Off-target and compensatory effects; little gain over observational baselines
+Multimodal (multiome),Chromatin state as a covariate,Enhancer-gene links; chromatin-RNA lags,Sparsity per modality; links associational unless perturbed
+Granger or dynamic Bayesian network,Lagged prediction,Directed predictive edges,Aliasing (Barnett and Seth 2017); latent-state bias (Stokes and Purdon 2017); pseudotime is not a clock (Note S10)

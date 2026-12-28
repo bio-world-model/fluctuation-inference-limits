@@ -1,0 +1,656 @@
+==========================================================================
+Reproduction package for: A. Milinkovic,
+IEEE TCBB Short Paper and Supplementary Material (revised version).
+All results are illustrative calculations on synthetic systems.
+==========================================================================
+
+==========================================================================
+C1  Isotropy of Q on the admissible steady-state flux cone
+==========================================================================
+nu = [v1, -v1, v2, -v2] with v1 = (1,1)^T, v2 = (1,-1)^T  (stoichiometry)
+  nu a = [0. 0.]   <- steady-state condition satisfied exactly
+  Q at equal pair fluxes =
+[[12.  0.]
+ [ 0. 12.]]
+  -> exactly isotropic, although EVERY reaction alters two species.
+     'Q is never isotropic' is false; 'generically anisotropic' is correct.
+
+  Draws on the flux cone: 20000 (lognormal sigma = 1.0)
+    P(anisotropy index < 0.01) = 0.0104
+    P(anisotropy index < 0.05) = 0.0569
+    P(anisotropy index < 0.10) = 0.1100
+    median anisotropy index    = 0.4390
+    (exact-equality count 0; NOT interpreted -- probability zero)
+  [C1 completed in 0.28 s]
+
+==========================================================================
+C2  Gauge freedom: identical (C,Q), different spectra
+==========================================================================
+  Reference system: omega=2.0, gamma=0.5, Q=1.0I
+  Stationary covariance C =
+[[ 2.0625 -0.25  ]
+ [-0.25    2.    ]]
+  tr C = 4.062500   (total fluctuation power; shared by the whole family)
+
+    gauge s |                eigenvalues of J(s) |     tr J |  Lyapunov residual
+  ------------------------------------------------------------------------------
+        0.0 |   -0.2190+0.0000i, -0.2810+0.0000i |  -0.5000 |           1.18e-16
+        1.0 |   -0.2500+0.4952i, -0.2500-0.4952i |  -0.5000 |           2.22e-16
+        5.0 |   -0.2500+2.4805i, -0.2500-2.4805i |  -0.5000 |           1.35e-15
+       20.0 |   -0.2500+9.9227i, -0.2500-9.9227i |  -0.5000 |           5.28e-15
+
+  -> All members satisfy JC + CJ^T = -Q to machine precision, all are
+     Hurwitz, and all share tr J. Overdamped and oscillatory regimes are
+     indistinguishable from (C,Q).
+
+  Frequency integral (1/2pi) int tr S(w) dw, numerically, for each gauge:
+    s =   0.0 :  4.062500   (tr C = 4.062500)
+    s =   1.0 :  4.062500   (tr C = 4.062500)
+    s =   5.0 :  4.062500   (tr C = 4.062500)
+    s =  20.0 :  4.062500   (tr C = 4.062500)
+  -> equal to machine-level quadrature accuracy: the shaded areas of the
+     graphical abstract are equal by construction, not by drawing.
+  [C2 completed in 0.23 s]
+
+==========================================================================
+C3  Precision matrix vs graph Laplacian under four forcing models
+==========================================================================
+  Graph: 8-node cycle with chords (0,4) and (2,6); sigma=1.0, gamma=0.3
+  Laplacian spectrum: [-0.      1.2679  1.2679  2.      2.      4.      4.7321  4.7321]
+  distinct eigenvalues: 5 of 8  -> degeneracies present
+
+  R^2   : regression of Theta off-diagonals on L off-diagonals
+  leak  : largest |Theta| at a non-edge / mean |Theta| at true edges
+  match : worst-case eigenvector agreement with L (1 = exact)
+
+    isotropic  Q = qI                      R^2= 1.000   leak= 0.000   eigvec match=1.000
+    commuting anisotropic  [Q,L]=0         R^2= 0.324   leak= 1.496   eigvec match=1.000
+    non-commuting (diagonal, 5 decades)    R^2= 0.257   leak= 2.247   eigvec match=0.429
+    low-rank extrinsic  gg^T + 0.1 I       R^2= 0.667   leak= 0.732   eigvec match=0.542
+
+  Corollary S4.3 check: q_i = 2(sigma mu_i + gamma)/(a mu_i + b), a=0.8, b=0.5
+    modal noise spread 1.200..2.348 (1.96x), ||[Q,L]|| = 6.5e-15
+    ||C^-1 - (aL + bI)||_F = 9.26e-15
+    -> isotropy is SUFFICIENT but NOT NECESSARY for the affine relation.
+
+  Remark S4.5 (2000 draws, q_i ~ Lognormal(0, 1.5)):
+    Spearman(mu, modal variance): isotropic -1.000 (perfect inverse order)
+    anisotropic commuting q: mean -0.448, sd 0.293, |rho|<0.5 in 0.50 of draws
+    -> a shared eigenbasis does NOT let one read community structure off the
+       covariance ordering; that requires isotropy.
+
+  Modal-variance ordering against the spread of q (main-text Table I):
+      sigma_q   mean rho       sd   frac |rho|<0.5
+          0.0     -1.000    0.000             0.00
+          0.5     -0.787    0.150             0.05
+          1.0     -0.588    0.240             0.31
+          1.5     -0.451    0.292             0.50
+          2.0     -0.342    0.332             0.62
+          3.0     -0.256    0.349             0.69
+
+  Directed control (chain 1 -> 2 -> 3, Q = I): precision matrix
+[[ 2.4037 -0.844   0.0734]
+ [-0.844   2.1284 -0.8807]
+ [ 0.0734 -0.8807  1.4679]]
+    (C^-1)_13 = 0.0734 although genes 1 and 3 are not linked
+
+  -> Summary (Cor. S4): commutation makes C, C^-1 and L share an eigenbasis;
+     the AFFINE relation additionally requires the spectral condition above,
+     and the covariance ORDERING requires isotropy. Without commutation none
+     survives. Under GENERIC anisotropy the precision matrix is not a
+     reliable proxy for network topology.
+  [C3 completed in 2.63 s]
+
+==========================================================================
+C4  Direction of cross-sectional bias: reversible vs non-reversible
+==========================================================================
+  Reversible fixed-Q reconstruction (gauge A = 0), first four trials:
+    trial 0: every |Re lambda| under-estimated? True   factor 1.36-4.59x too slow
+    trial 1: every |Re lambda| under-estimated? True   factor 1.36-4.58x too slow
+    trial 2: every |Re lambda| under-estimated? True   factor 1.33-6.53x too slow
+    trial 3: every |Re lambda| under-estimated? True   factor 1.56-2.46x too slow
+
+  Reversible panel (control): ordering violated in 0/300 trials  <- Theorem S6.3 requires 0
+  Non-reversible panel (A != 0): ordering violated in 29/300 trials
+  -> Existence of counterexamples only. The FREQUENCY depends entirely on
+     the random-matrix ensemble and is NOT a prevalence estimate.
+
+  Remark S6.6 counterexample: Q=diag(1,4), C=I, A_12=0.4
+    J_hat = [[-0.5, 0.4], [-0.4, -2.0]],  spectrum = [-1.8844 -0.6156]  (real and distinct)
+    -> what fails for A != 0 is the GUARANTEE of symmetrisability, not
+       symmetrisability in every instance.
+  [C4 completed in 0.04 s]
+
+==========================================================================
+C5  Birth-death worked example (Gillespie)
+==========================================================================
+  predicted mean  = alpha/beta = 20.000   measured = 19.986
+  predicted var   = alpha/beta = 20.000   measured = 20.071
+  Fano factor = 1.004  -> mean and variance carry the SAME ratio
+  predicted decay = beta = 3.000   measured = 2.974
+  recovered alpha = beta * mean = 59.4   (true 60.0)
+  -> only the TIMESCALE separates synthesis from degradation.
+  [C5 completed in 0.31 s]
+
+==========================================================================
+C6  Detailed balance of a 1-D birth-death process
+==========================================================================
+  Poisson steady state, lambda = alpha/beta = 20.0
+  max |J_fwd - J_bwd|            = 4.174e-14
+  relative to the maximum flux   = 7.832e-15
+  -> detailed balance holds EXACTLY. Continuous synthesis and degradation
+     do NOT imply a current in the measured transcript coordinate.
+  positive control, 3-state asymmetric cycle: net currents [-0.5 -0.5 -0.5]
+     -> nonzero. Turnover alone does not break detailed balance; a
+        failure of the drift/diffusion compatibility condition does.
+  [C6 completed in 0.00 s]
+
+==========================================================================
+C7  Schur reduction: what closure actually requires
+==========================================================================
+  (a) T12 = 0, Q12 = [ 0.6 -0.4] (nonzero)
+      ||Cov(m)_joint - Cov(m)_autonomous||_F = 0.00e+00
+      Cov(m,z) = [ 0.142 -0.08 ]   <- NONZERO
+      -> Q12 != 0 does NOT break autonomy of the marginal m-process,
+         EVEN THOUGH Cov(m,z) != 0. Vanishing cross-covariance is therefore
+         NOT the exact closure condition; X(tau) Cov(m,z)^T = 0 is, and here
+         it holds because T12 = 0 makes X identically zero (Prop. S8).
+         Q12 = 0 is the condition for INDEPENDENCE, which is stronger still.
+
+  (b) With T12 != 0 the marginal is GENERICALLY but not invariably
+      non-Markovian: eliminating z yields an initial-condition transient and
+      coloured hidden-state forcing -- integrals over the NOISE history, not
+      over m(s), so it is not a generalized Langevin equation with a kernel
+      acting on the past of m. Calculation C9 exhibits a T12 != 0 system whose
+      marginal IS an autonomous Ornstein-Uhlenbeck process, because
+      Q12 = -T12 C_z forces Cov(m,z) = 0. The exact closure condition is
+      X(tau) Cov(m,z)^T = 0 for all tau >= 0 (Proposition S7.1).
+
+  (c) left eigenvector basis          : ||Wr^H J - Tr Wr^H|| = 3.04e-15
+      biorthogonal, not left-invariant: residual = 1.2205
+      -> exact reduced dynamics require  Wr^T J = Tr Wr^T,
+         not merely right-invariance of range(Vr) plus Wr^T Vr = I.
+
+  (d) feed-forward J = [[-1,1],[0,-2]], Q = I   (no directed cycle)
+      C    = [[0.583333, 0.083333], [0.083333, 0.25]]   (= [[7/12,1/12],[1/12,1/4]])
+      A_12 = 0.166667  (= 1/6),   ||JQ - (JQ)^T||_F = 1.4142
+      -> A = 0 iff JQ is symmetric. Non-reciprocal feed-forward coupling
+         breaks detailed balance with no cycle present.
+  [C7 completed in 0.00 s]
+
+==========================================================================
+C8  Aliasing of the lagged-covariance inverse
+==========================================================================
+  gamma = 0.7, omega = 1.3, lag tau = 1.0
+  spec(J1) = -0.7000+1.3000i, -0.7000-1.3000i
+  spec(J2) = -0.7000+7.5832i, -0.7000-7.5832i   (Im part shifted by 2*pi/tau)
+  ||C1 - C2||_F      = 2.065e-16   (both equal I)
+  ||Q1 - Q2||_F      = 4.441e-16   (both equal 2*gamma*I)
+  ||R1(tau) - R2(tau)||_F = 4.462e-14   <- identical at the sampled lag
+  frequency condition tau|Im lambda| < pi:  J1 True, J2 False
+  -> relaxation identical, oscillation frequency differing by a factor of
+     5.83. Only J1 lies in the admissible set.
+     The frequency condition is an ASSUMPTION about the system, not a
+     property the data can certify.
+  [C8 completed in 0.02 s]
+
+==========================================================================
+C9  Marginal closure with T12 != 0 (T12 = 0 is not necessary)
+==========================================================================
+  T = [[-1.0, 1.0], [0.0, -2.0]],  Q = [[2.0, -1.0], [-1.0, 4.0]]  (Q positive definite: True)
+  stationary covariance C = [[1.0, 0.0], [0.0, 1.0]]   -> C_mz = 0.000e+00
+  identity check  Q12 = -T12 * C_z :  -1.000000 vs -1.000000
+  max_tau |R_m(tau) - e^(T_r tau) C_m| over 801 lags in [0,8] = 4.441e-16
+  -> the marginal of m has a single-exponential autocovariance; by Doob's
+     theorem it IS an autonomous Ornstein-Uhlenbeck process with T_r = -1,
+     despite T12 = 1 != 0 and a non-degenerate discarded subsystem.
+  control with Q12 = -0.2 (detuned): C_mz = 0.2667, max deviation from single exponential = 6.667e-02
+  Euler-Maruyama check (dt=0.001, 512 independent paths, 60000 steps each):
+    C_sim   = [[0.9763, -0.0111], [-0.0111, 0.9949]]   (exact value: I)
+    corr(m,z) = -0.0113   (exact value: 0)
+    empirical marginal autocovariance vs e^(-tau) C_m over tau in [0,4]:
+      max absolute deviation 0.0133, relative to R_m(0) = 1.366%
+    -> the single-exponential form is confirmed empirically as well as
+       analytically, with no analytic machinery used in this check.
+  [C9 completed in 1.56 s]
+
+==========================================================================
+C10  Residual basis freedom in the Schur convention
+==========================================================================
+  Normal block B = alpha I + beta K with alpha = -0.5, beta = 1.3
+    angle |  ||O^T B O - B||_F |         O^T Qr O (upper tri) |            O^T T12
+  ----------------------------------------------------------------------------------
+     0.00 |           0.00e+00 | [ 2.000  0.300  0.500] | [ 0.700  0.100]
+     0.37 |           2.29e-16 | [ 2.006 -0.284  0.494] | [ 0.689 -0.160]
+     1.10 |           2.22e-16 | [ 1.051 -0.783  1.449] | [ 0.407 -0.578]
+
+  -> T_r is fixed exactly along a connected one-parameter family, while
+     Q_r and T_12 are not. A sign condition cannot break a connected family,
+     so the ordering convention of Note S7 is canonical only on the generic
+     stratum; basis-independent quantities must be reported alongside.
+  [C10 completed in 0.00 s]
+
+==========================================================================
+C11  Sampling rank deficiency: which remedy applies (Section V)
+==========================================================================
+  isotropic forcing Q = I throughout; anisotropy excluded by construction
+  planted graph: Erdos-Renyi on n=200 genes, edge prob=0.03, J = -1.0 L - 0.3 I
+  20 independent graphs per ratio
+
+       N/n   rank      kappa    dense     pinv    ridge       LW
+      0.30     59   4.32e+18    0.531    0.531    0.652    0.693
+      0.75    149   3.45e+18    0.573    0.573    0.680    0.831
+      1.00    199   1.31e+17    0.541    0.541    0.677    0.875
+      2.00    200   2.76e+02    0.886    0.886    0.896    0.956
+      5.00    200   9.23e+01    0.995    0.995    0.995    0.997
+       pop    200         --    1.000    1.000       --       --
+
+  -> below N/n = 1 the pseudo-inverse tracks the dense inverse at barely
+     above chance: it is well conditioned but answers the wrong question.
+     Only shrinkage is usable there. The treatments converge as N/n grows
+     (within 0.003 of one another at N/n = 5).
+  [C11 completed in 20.46 s]
+
+==========================================================================
+C12  Anisotropy vs edge support in the population limit (Section IV)
+==========================================================================
+  population limit (no sampling error); [Q,L] = 0 so the eigenbasis is shared
+  only the spread of the modal noise powers q varies
+
+      decades of q      AUROC       sd     prec@m
+               0.0      1.000    0.000      1.000
+               0.5      0.996    0.003      0.912
+               1.0      0.937    0.024      0.532
+               2.0      0.822    0.048      0.250
+               3.0      0.752    0.037      0.179
+
+  -> AUROC falls by 0.248 across 3 decades of spread.
+     Edge SUPPORT is far more robust to anisotropy than either the exact
+     affine relation or the modal-variance ordering (C3). The verdict on
+     the third question is correspondingly weaker.
+  [C12 completed in 9.69 s]
+
+==========================================================================
+C13  Structural rank deficiency: the pseudo-inverse is correct
+==========================================================================
+  C = L^+ is exactly singular; kernel is known (dim 1, the all-ones vector)
+    correct treatment, pseudo-inverse      : AUROC = 1.000
+    ridge 1e-12    then dense inverse    : AUROC = 0.000
+    ridge 1e-09    then dense inverse    : AUROC = 0.000
+    ridge 1e-06    then dense inverse    : AUROC = 0.000
+    ridge 0.001    then dense inverse    : AUROC = 0.000
+
+  mechanism at ridge 0.001: the inverted kernel direction adds a
+  constant ~5.00 to every entry. Mean off-diagonal is
+  4.014 on edges and 5.000 on non-edges, so edges rank LOWER.
+  -> a score of 0 is not noise; it is the correct ranking, reversed.
+
+  ridge sweep around 2/n = 0.01 (|Theta| vs signed -Theta ranking):
+    lambda 0.001   1/(lambda n) =  5.000   AUROC |Theta| 0.000   AUROC -Theta 1.000
+    lambda 0.003   1/(lambda n) =  1.667   AUROC |Theta| 0.000   AUROC -Theta 1.000
+    lambda 0.006   1/(lambda n) =  0.833   AUROC |Theta| 0.000   AUROC -Theta 1.000
+    lambda 0.008   1/(lambda n) =  0.625   AUROC |Theta| 0.000   AUROC -Theta 1.000
+    lambda 0.01    1/(lambda n) =  0.500   AUROC |Theta| 0.000   AUROC -Theta 1.000
+    lambda 0.011   1/(lambda n) =  0.455   AUROC |Theta| 0.066   AUROC -Theta 1.000
+    lambda 0.012   1/(lambda n) =  0.417   AUROC |Theta| 0.750   AUROC -Theta 1.000
+    lambda 0.015   1/(lambda n) =  0.333   AUROC |Theta| 1.000   AUROC -Theta 1.000
+    lambda 0.02    1/(lambda n) =  0.250   AUROC |Theta| 1.000   AUROC -Theta 1.000
+    lambda 0.05    1/(lambda n) =  0.100   AUROC |Theta| 1.000   AUROC -Theta 1.000
+    lambda 0.1     1/(lambda n) =  0.050   AUROC |Theta| 1.000   AUROC -Theta 1.000
+  [C13 completed in 0.27 s]
+
+==========================================================================
+C14  Stratification against an N-matched null (Notes S6, S15)
+==========================================================================
+  375 cells, 12 genes, 6 strata; reversible J, Q = I,
+  relaxation rates log-spaced on [0.3, 3.0]; strata share J and
+  differ only by steady-state offsets of s.d. h; 1000 null subsamples each
+
+  h = 0.0: pooled error 0.061 (mean log-ratio +0.023)
+    stratum 0 (n= 68): error 0.198; null median 0.177;  25.8% of the N-matched null does worse
+    stratum 1 (n= 47): error 0.314; null median 0.243;   9.6% of the N-matched null does worse
+    stratum 2 (n= 66): error 0.206; null median 0.179;  24.8% of the N-matched null does worse
+    stratum 3 (n= 75): error 0.161; null median 0.167;  56.0% of the N-matched null does worse
+    stratum 4 (n= 65): error 0.260; null median 0.186;   4.0% of the N-matched null does worse
+    stratum 5 (n= 54): error 0.182; null median 0.214;  76.5% of the N-matched null does worse
+    -> 0/6 strata beat the pooled estimate; 0/6 beat at least 95% of the N-matched null
+
+  h = 0.5: pooled error 0.372 (mean log-ratio -0.372)
+    stratum 0 (n= 68): error 0.198; null median 0.302;  99.4% of the N-matched null does worse
+    stratum 1 (n= 47): error 0.314; null median 0.278;  24.8% of the N-matched null does worse
+    stratum 2 (n= 66): error 0.206; null median 0.299;  98.2% of the N-matched null does worse
+    stratum 3 (n= 75): error 0.161; null median 0.310; 100.0% of the N-matched null does worse
+    stratum 4 (n= 65): error 0.260; null median 0.299;  80.3% of the N-matched null does worse
+    stratum 5 (n= 54): error 0.182; null median 0.285;  98.5% of the N-matched null does worse
+    -> 6/6 strata beat the pooled estimate; 4/6 beat at least 95% of the N-matched null
+
+  h = 1.0: pooled error 0.780 (mean log-ratio -0.780)
+    stratum 0 (n= 68): error 0.198; null median 0.700; 100.0% of the N-matched null does worse
+    stratum 1 (n= 47): error 0.314; null median 0.663; 100.0% of the N-matched null does worse
+    stratum 2 (n= 66): error 0.206; null median 0.697; 100.0% of the N-matched null does worse
+    stratum 3 (n= 75): error 0.161; null median 0.710; 100.0% of the N-matched null does worse
+    stratum 4 (n= 65): error 0.260; null median 0.695; 100.0% of the N-matched null does worse
+    stratum 5 (n= 54): error 0.182; null median 0.678; 100.0% of the N-matched null does worse
+    -> 6/6 strata beat the pooled estimate; 6/6 beat at least 95% of the N-matched null
+
+  h = 2.0: pooled error 1.297 (mean log-ratio -1.297)
+    stratum 0 (n= 68): error 0.198; null median 1.216; 100.0% of the N-matched null does worse
+    stratum 1 (n= 47): error 0.314; null median 1.176; 100.0% of the N-matched null does worse
+    stratum 2 (n= 66): error 0.206; null median 1.215; 100.0% of the N-matched null does worse
+    stratum 3 (n= 75): error 0.161; null median 1.226; 100.0% of the N-matched null does worse
+    stratum 4 (n= 65): error 0.260; null median 1.209; 100.0% of the N-matched null does worse
+    stratum 5 (n= 54): error 0.182; null median 1.192; 100.0% of the N-matched null does worse
+    -> 6/6 strata beat the pooled estimate; 6/6 beat at least 95% of the N-matched null
+
+  -> the pooled estimate is not a control. Without heterogeneity every
+     stratum loses to it through sample size alone and none beats its
+     N-matched null; with heterogeneity, random subsets of the same size
+     beat the pooled estimate as well, and only the N-matched null
+     separates a stratification that helps from smaller samples.
+  [C14 completed in 2.35 s]
+
+==========================================================================
+C15  Graph conditioning as a validity-domain axis (Section V)
+==========================================================================
+  planted true-Laplacian generator vs a no-network control on the SAME graph
+  'edge contribution' = mean |Theta| on edges minus mean |Theta| on non-edges,
+  normalised by the non-edge mean.
+
+      density   gap ratio    contrib N=375   contrib N=1500   contrib N=6000
+         0.06      0.0347           4.9075          11.4571          24.4016
+         0.12      0.0868           2.2456           5.8035          12.7954
+         0.22      0.2236           0.8255           2.6741           6.3734
+         0.36      0.3465           0.3866           1.3374           3.6014
+         0.55      0.5048           0.1739           0.6360           1.9969
+
+  -> at fixed N the edge contribution falls 28x from density 0.06 to 0.55.
+     Sampling helps at every density: from N=375 to N=6000 the
+     contribution grows 5.0x at density 0.06 and 11.5x at 0.55,
+     so density is not a regime where more cells stop helping. What it
+     costs is dynamic range: the dense graph at N=6000 reaches 1.997,
+     still 2.5x BELOW what the sparse graph reaches at N=375 (4.907).
+     A 16x increase in cells does not recover what density costs.
+  [C15 completed in 0.81 s]
+
+==========================================================================
+W1  Worked example of a spectral-descriptor report (Section VII-D)
+==========================================================================
+  ground-truth spectrum: -0.3500+0.9000i, -0.3500-0.9000i, -2.1000+0.0000i, -3.0000+0.0000i
+  non-normality ||J J^T - J^T J||_F = 0.967
+  observation design: paired snapshots at lag tau = 0.25 (model time units), 4000 cells measured twice
+  non-parametric bootstrap over cells: 400/400 resamples converged
+
+  ---- the report ----
+  T_r (real Schur, slowest block, Note S7 convention) =
+[[-0.3573  0.9268]
+ [-0.8783 -0.3573]]
+  Q_r = U_r^T Q U_r =
+[[ 0.8002 -0.2112]
+ [-0.2112  0.8155]]
+  U_r (4x2 orthonormal basis) =
+[[ 0.4095 -0.9123]
+ [ 0.9123  0.4095]
+ [ 0.01   -0.0069]
+ [ 0.0008  0.0005]]
+
+  U_T : Re lambda   = -0.3573  [95% CI -0.3978, -0.3210]
+        |Im lambda| = 0.9022  [95% CI 0.8618, 0.9436]
+  U_U : largest principal angle between the point-estimate subspace and
+        each resample, median 1.74 deg, 95th pct 3.57 deg
+  U_Q : tr Q_r = 1.6157  [95% CI 1.4443, 1.7956]
+
+  basis-independent quantities (comparable without any convention):
+        spec(T_r)   = -0.3573+0.9022i, -0.3573-0.9022i
+        ||T_12||_F  = 0.4617  [95% CI 0.2864, 0.7461]  -> excludes 0, NOT closed
+        dep_F(T_r)  = 0.0485  [95% CI 0.0126, 0.1397]  (= b1 - b2 of the block)
+
+  D (validity domain), stated for what was actually simulated: a Gaussian
+     Ornstein-Uhlenbeck process sampled exactly at stationarity; one
+     homogeneous population; latent values observed without error (no
+     capture or count model); the same cells re-measured after tau = 0.25
+     model time units; no preprocessing; retained dimension r = 2 fixed in
+     advance, not selected; N/n = 1000.
+  Not identified: the antisymmetric gauge beyond what the lag resolves;
+     any mode with |Im lambda| > pi/tau (aliasing, Note S5); the discarded
+     block T_perp, Q_perp and hence closure of the retained description;
+     the basis inside the retained plane, because the true block is normal
+     (b1 = b2) and the estimated one is consistent with that (Remark S7.5).
+
+  (diagnostic, available only because this system is synthetic: the true
+   slowest eigenvalue is -0.3500+0.9000i; the reported
+   intervals cover it -- Re: True, |Im|: True. True ||T_12||_F =
+   0.2500, covered: False. Calibration over many
+   datasets is measured in W2.)
+  principal-log domain: 0 of 401 matrices R(tau) C^-1 had an eigenvalue
+    on the closed negative real axis (bootstrap resamples among them are
+    discarded; point estimates are reported in the counts above)
+  [W1 completed in 1.03 s]
+
+==========================================================================
+W2  Design-matched reference and interval coverage (Sections VII-C, VII-D)
+==========================================================================
+  design-matched reference from 200 realisations at N=4000, with 400 bootstrap resamples each
+
+    field                       truth  R (median)  95th pct  coverage
+    Re_lambda1                 -0.350      0.0137    0.0368     0.960
+    abs_Im_lambda1              0.900      0.0154    0.0362     0.950
+    principal_angle_deg         0.000      1.5944    3.6407     0.945
+    trace_Qr                    1.600      0.0648    0.1674     0.975
+    T12_frobenius               0.250      0.0850    0.2436     0.775
+
+    dep_F(T_r) when the true block is normal (truth 0): median 0.0455, 95th pct 0.0998
+
+  -> quote these beside the W1 intervals. An interval comparable to R
+     means the design's ceiling was reached; far above R means the
+     estimate is poor; a large R means the design could not have
+     resolved the quantity at all, whatever the interval says.
+     Coverage well below 0.95 (T12_frobenius) shows a percentile
+     bootstrap centred on a biased estimate: it measures
+     reproducibility, not accuracy.
+  principal-log domain: 0 of 80200 matrices R(tau) C^-1 had an eigenvalue
+    on the closed negative real axis (bootstrap resamples among them are
+    discarded; point estimates are reported in the counts above)
+  [W2 completed in 195.46 s]
+
+==========================================================================
+W3  The descriptor under count sampling (Section VII-D)
+==========================================================================
+  motif: X1 -> X2 -> X3 -> X4 -> X1 (rates k), synthesis of X1, first-order degradation (rates d)
+    k = [1.  1.1 0.9 1. ], d = [0.2  0.3  0.25 0.25], alpha = 30.0
+    stationary means x* = [42.37 30.26 28.95 20.84]
+    spectrum of J: -2.2521+0.0000i, -0.2483+0.0000i, -1.2498+0.9931i, -1.2498-0.9931i
+    monomolecular, so C = diag(x*) exactly: max |C - diag(x*)| = 5.0e-14
+    -> equal-time covariance is DIAGONAL: a snapshot shows no correlation
+       at all, although J is a directed, oscillatory cycle; the lagged
+       covariance carries the network.
+  design: 4000 cells measured twice, lag tau = 0.5; capture p ~ Beta, mean 0.3, CV 0.3, shared within a cell
+
+  single dataset, corrected estimator (point estimate, 95% bootstrap CI):
+    Re lambda_1 (slowest, real)    truth -0.248   estimate -0.484  [-1.062, +0.016]
+    Re lambda_2 (complex pair)     truth -1.250   estimate -1.077  [-1.427, -0.745]
+    |Im lambda_2|                  truth +0.993   estimate +1.138  [+0.748, +1.472]
+    T_r (r = 3, Note S7 convention) =
+[[-0.484 -0.136 -0.333]
+ [ 0.    -1.077  1.334]
+ [ 0.    -0.971 -1.077]]
+
+  over 200 independent datasets (median [5th, 95th percentile]):
+    Re lambda_1 (slowest, real): truth -0.248
+      latent             -0.247  [-0.280, -0.219]
+      raw                -0.362  [-0.391, -0.328]
+      capture_mean_only  -0.005  [-0.037, +0.031]
+      corrected          -0.260  [-0.831, +0.186]
+      corrected: R = 0.167, 95th pct |error| = 0.628, coverage of 95% CIs = 0.970
+    Re lambda_2 (complex pair): truth -1.250
+      latent             -1.254  [-1.308, -1.190]
+      raw                -3.492  [-3.705, -3.282]
+      capture_mean_only  -1.063  [-1.327, -0.821]
+      corrected          -1.230  [-1.517, -0.974]
+      corrected: R = 0.119, 95th pct |error| = 0.325, coverage of 95% CIs = 0.975
+    |Im lambda_2|: truth +0.993
+      latent             +0.998  [+0.932, +1.053]
+      raw                +0.977  [+0.714, +1.184]
+      capture_mean_only  +0.969  [+0.703, +1.189]
+      corrected          +0.973  [+0.648, +1.215]
+      corrected: R = 0.106, 95th pct |error| = 0.353, coverage of 95% CIs = 0.965
+    corrected estimate not Hurwitz in 40/200 datasets
+    covariance estimate not positive definite, by estimator: {'latent': 0, 'raw': 0, 'capture_mean_only': 0, 'corrected': 0}
+    R(tau) C^-1 outside the principal-log domain, by estimator: {'latent': 0, 'raw': 0, 'capture_mean_only': 0, 'corrected': 0}
+
+  corrected estimator at larger N (same motif, capture model and lag):
+    N = 20000: corrected R = [0.084 0.046 0.045], 95th pct |error| = [0.241 0.128 0.116]
+  principal-log domain: 953 of 81401 matrices R(tau) C^-1 had an eigenvalue
+    on the closed negative real axis (bootstrap resamples among them are
+    discarded; point estimates are reported in the counts above)
+
+  -> raw counts inflate damping (thinning noise is white and enters C but
+     not R(tau)); correcting the mean capture alone drives the slowest rate
+     to ~0, because capture that varies between cells but not within one is
+     a static heterogeneity aligned with total abundance, i.e. with the
+     slowest (pool) mode; the full observation model removes the bias but
+     leaves the slowest rate poorly resolved at these designs (large R).
+  [W3 completed in 209.74 s]
+
+==========================================================================
+SENSITIVITY SWEEPS (Supplementary Note S15)
+==========================================================================
+
+  S1. C1 -- near-isotropy vs the width of the flux distribution
+    lognormal sigma = 0.25:  P(A<0.01) = 0.0457, P(A<0.05) = 0.2199, P(A<0.10) = 0.4321
+    lognormal sigma = 0.50:  P(A<0.01) = 0.0218, P(A<0.05) = 0.1095, P(A<0.10) = 0.2205
+    lognormal sigma = 1.00:  P(A<0.01) = 0.0104, P(A<0.05) = 0.0569, P(A<0.10) = 0.1100
+    lognormal sigma = 1.50:  P(A<0.01) = 0.0069, P(A<0.05) = 0.0375, P(A<0.10) = 0.0741
+    lognormal sigma = 2.00:  P(A<0.01) = 0.0053, P(A<0.05) = 0.0278, P(A<0.10) = 0.0570
+    -> near-isotropy becomes rarer monotonically as the flux spread widens;
+       the qualitative conclusion (non-generic) does not depend on sigma.
+
+  S2. C3 -- precision/Laplacian regression across ensembles, dimensions
+      and anisotropy ranges (non-commuting diagonal Q).
+      PRE-DECLARED TREND CRITERION, fixed before the sweep was run:
+        (i)  primary: for every cell with n >= 8, mean R^2 at 5 decades of
+             anisotropy is lower than at 1.5 decades;
+        (ii) secondary: strict decrease across all three anisotropy
+             levels (Spearman rho = -1 over the three points).
+      Cells failing either criterion are listed explicitly.
+
+    ensemble: cycle_with_chords
+      n= 4  anisotropy 10^+-1.5   R^2 =   0.177
+      n= 4  anisotropy 10^+-3.0   R^2 =   0.132
+      n= 4  anisotropy 10^+-5.0   R^2 =   0.044
+      n= 8  anisotropy 10^+-1.5   R^2 =   0.373
+      n= 8  anisotropy 10^+-3.0   R^2 =   0.218
+      n= 8  anisotropy 10^+-5.0   R^2 =   0.128
+      n=16  anisotropy 10^+-1.5   R^2 =   0.341
+      n=16  anisotropy 10^+-3.0   R^2 =   0.263
+      n=16  anisotropy 10^+-5.0   R^2 =   0.124
+      n=32  anisotropy 10^+-1.5   R^2 =   0.326
+      n=32  anisotropy 10^+-3.0   R^2 =   0.270
+      n=32  anisotropy 10^+-5.0   R^2 =   0.113
+
+    ensemble: erdos_renyi
+      n= 4  anisotropy 10^+-1.5   R^2 =   0.673 +- 0.475  (n_rep = 60)
+      n= 4  anisotropy 10^+-3.0   R^2 =   0.544 +- 0.472  (n_rep = 60)
+      n= 4  anisotropy 10^+-5.0   R^2 =   0.571 +- 0.464  (n_rep = 60)
+      n= 8  anisotropy 10^+-1.5   R^2 =   0.279 +- 0.182  (n_rep = 60)
+      n= 8  anisotropy 10^+-3.0   R^2 =   0.140 +- 0.144  (n_rep = 60)
+      n= 8  anisotropy 10^+-5.0   R^2 =   0.120 +- 0.154  (n_rep = 60)
+      n=16  anisotropy 10^+-1.5   R^2 =   0.177 +- 0.066  (n_rep = 60)
+      n=16  anisotropy 10^+-3.0   R^2 =   0.075 +- 0.048  (n_rep = 60)
+      n=16  anisotropy 10^+-5.0   R^2 =   0.051 +- 0.039  (n_rep = 60)
+      n=32  anisotropy 10^+-1.5   R^2 =   0.130 +- 0.031  (n_rep = 60)
+      n=32  anisotropy 10^+-3.0   R^2 =   0.031 +- 0.016  (n_rep = 60)
+      n=32  anisotropy 10^+-5.0   R^2 =   0.020 +- 0.014  (n_rep = 60)
+
+    ensemble: modular
+      n= 4  anisotropy 10^+-1.5   R^2 =   0.626 +- 0.416  (n_rep = 60)
+      n= 4  anisotropy 10^+-3.0   R^2 =   0.619 +- 0.357  (n_rep = 60)
+      n= 4  anisotropy 10^+-5.0   R^2 =   0.619 +- 0.387  (n_rep = 60)
+      n= 8  anisotropy 10^+-1.5   R^2 =   0.221 +- 0.152  (n_rep = 60)
+      n= 8  anisotropy 10^+-3.0   R^2 =   0.156 +- 0.134  (n_rep = 60)
+      n= 8  anisotropy 10^+-5.0   R^2 =   0.085 +- 0.113  (n_rep = 60)
+      n=16  anisotropy 10^+-1.5   R^2 =   0.230 +- 0.083  (n_rep = 60)
+      n=16  anisotropy 10^+-3.0   R^2 =   0.118 +- 0.067  (n_rep = 60)
+      n=16  anisotropy 10^+-5.0   R^2 =   0.068 +- 0.056  (n_rep = 60)
+      n=32  anisotropy 10^+-1.5   R^2 =   0.213 +- 0.045  (n_rep = 60)
+      n=32  anisotropy 10^+-3.0   R^2 =   0.081 +- 0.032  (n_rep = 60)
+      n=32  anisotropy 10^+-5.0   R^2 =   0.051 +- 0.030  (n_rep = 60)
+
+    Primary criterion (R^2 at 5 decades < R^2 at 1.5 decades, n >= 8): 9/9 cells satisfy it; no exceptions
+    Secondary criterion (strict decrease across all three levels, n >= 8): 9/9 cells satisfy it; no exceptions
+    -> Across the tested settings, mean R^2 generally decreases as the
+       anisotropy range widens. Small non-monotonic fluctuations occur in
+       finite-replicate ensembles and are within Monte Carlo variability;
+       the claim made in the article is the primary criterion above, not
+       strict monotonicity everywhere. At n = 4 the off-diagonal regression
+       has too few points to be informative and is reported unadjusted
+       rather than omitted, and is excluded from both criteria.
+
+  S3. C3 -- covariance-ordering correlation vs the spread of modal noise
+    sigma_q = 0.50:  mean rho = -0.786, sd = 0.145, |rho| < 0.5 in 0.05
+    sigma_q = 1.00:  mean rho = -0.582, sd = 0.245, |rho| < 0.5 in 0.31
+    sigma_q = 1.50:  mean rho = -0.454, sd = 0.290, |rho| < 0.5 in 0.49
+    sigma_q = 2.00:  mean rho = -0.360, sd = 0.328, |rho| < 0.5 in 0.60
+    sigma_q = 3.00:  mean rho = -0.254, sd = 0.343, |rho| < 0.5 in 0.71
+    -> the correspondence degrades monotonically as the dynamic range of q
+       widens. Isotropic reference: rho = -1 exactly.
+
+  S4. C4 -- ordering violations vs dimension, heterogeneity and gauge scale
+    n= 3, gauge scale 0.20: reversible control 0/200 violations, non-reversible 11/200
+    n= 3, gauge scale 0.80: reversible control 0/200 violations, non-reversible 15/200
+    n= 3, gauge scale 2.00: reversible control 0/200 violations, non-reversible 16/200
+    n= 5, gauge scale 0.20: reversible control 0/200 violations, non-reversible 13/200
+    n= 5, gauge scale 0.80: reversible control 0/200 violations, non-reversible 28/200
+    n= 5, gauge scale 2.00: reversible control 0/200 violations, non-reversible 23/200
+    n= 8, gauge scale 0.20: reversible control 0/200 violations, non-reversible 9/200
+    n= 8, gauge scale 0.80: reversible control 0/200 violations, non-reversible 19/200
+    n= 8, gauge scale 2.00: reversible control 0/200 violations, non-reversible 22/200
+    n=12, gauge scale 0.20: reversible control 0/200 violations, non-reversible 13/200
+    n=12, gauge scale 0.80: reversible control 0/200 violations, non-reversible 24/200
+    n=12, gauge scale 2.00: reversible control 0/200 violations, non-reversible 17/200
+    -> the reversible control returns zero violations at every setting, as
+       Theorem S6.3 requires. The non-reversible count varies with the ensemble
+       and is reported to establish EXISTENCE only, never prevalence.
+
+==========================================================================
+FIGURES
+==========================================================================
+  wrote output/figures/figure2_photometry.pdf  (and .png)
+  every curve integrates to tr C = 4.0625 by construction
+  wrote output/figures/figure1_photometry_column.pdf  (and .png)  -> TCBB Fig. 1
+  wrote output/figures/graphical_abstract_curves.tex  (input by NARGAB_graphical_abstract.tex)
+
+==========================================================================
+TABLES
+==========================================================================
+  wrote table1_temporal_regimes.csv              (5 rows)  -> Supplementary Table S3
+  wrote table2_method_comparison_main.csv        (11 rows) -> subset of Supplementary Table S2
+  wrote tableS1_heterogeneity.csv                (6 rows)  -> Supplementary Table S1
+  wrote tableS2_method_comparison_extended.csv   (11 rows) -> Supplementary Table S2
+
+==========================================================================
+SELF-TESTS OF THE MATHEMATICAL IDENTITIES
+==========================================================================
+  [PASS] Theorem 1 gauge family satisfies JC + CJ^T = -Q   worst relative residual 2.52e-15
+  [PASS] Remark S2.2: every gauge member is Hurwitz when Q > 0   0/200 violations
+  [PASS] Corollary S2.3: tr J constant on the gauge family   spread 4.44e-16
+  [PASS] Corollary S2.3: tr(J^2) equals the sum of squared eigenvalues   worst deviation 1.78e-15
+  [PASS] Corollary S2.3: tr(J^2) non-constant on the gauge family   spread 196.923
+  [PASS] Remark S2.4 (positive control): reversible J gives A = 0 and JQ symmetric   worst residual 9.93e-14
+  [PASS] Remark S2.4 (negative control): non-zero gauge gives A != 0 and JQ asymmetric
+  [PASS] Remark S2.4 (feed-forward control): A != 0 and JQ asymmetric with no cycle   |A| = 0.2357, ||JQ - (JQ)^T|| = 1.4142
+  [PASS] Corollary S4.3: anisotropic commuting Q gives C^-1 = aL + bI   residual 9.52e-15
+  [PASS] Proposition S3.1: A = 0 gives a real, strictly negative spectrum
+  [PASS] Theorem S6.3: reversible fixed-Q ordering never violated   0/200 violations
+  [PASS] Proposition S5.1: J = Log(R(tau) C^-1)/tau inside the frequency window   worst relative error 5.10e-15
+  [PASS] Remark S5.2: aliased pair shares C, Q and R(tau)   worst deviation 4.46e-14
+  [PASS] Proposition S7.1(a): T12 = 0 gives autonomy irrespective of Q12   deviation 0.00e+00
+  [PASS] Proposition S7.1(b): T12 != 0 with Q12 = -T12 C_z still closes   max autocovariance error 4.44e-16
+  [PASS] Proposition S7.1(b): the same system has Cov(m,z) = 0   C_mz = 0.00e+00
+  [PASS] Remark S7.5(i): normal 2x2 block is rotation invariant   worst deviation 3.51e-16
+  [PASS] Real Schur form: J U_r = U_r T_r + U_perp T_21 with T_21 = 0 above   ||T_21|| = 0.00e+00
+  [PASS] Main-text Eq. (8), Proposition S8.1: F_obs = (1-p) + p F_latent under binomial thinning   |difference| = 0.0015
+  [PASS] Note S7 convention: blocks slowest first, b1 >= b2 > 0, one sign per block   0/300 violations
+  [PASS] W3 motif: monomolecular network has C = diag(x*) (Poisson product form)   max deviation 4.97e-14
+  [PASS] Proposition S8.1: corrected thinned moments recover C and R(tau)   relative errors 0.009, 0.033
+
+  22 passed, 0 failed

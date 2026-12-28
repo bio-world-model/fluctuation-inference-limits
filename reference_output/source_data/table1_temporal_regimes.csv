@@ -1,0 +1,6 @@
+regime,name,signature,recommended_action
+R1,Stationary and estimable,tau_mode << T_obs; homogeneous population,Standard estimation applies
+R2,Stationary but practically unresolved,Mixing slower than the experiment; estimates unstable across windows,"A study-design limitation, not a biological one: extend the observation or use labeling; report the mode as unresolved"
+R3,Metastable or mixture,Multimodal marginals; regime-dependent covariance,Stratify or fit a mixture; do not pool
+R4,Non-stationary or aging,Drifting moments; history-dependent response,"Segment, or model the drift explicitly"
+R5,Ergodicity breaking,Time and ensemble averages disagree persistently; heavy-tailed dwell times,Ensemble statistics do not represent single-cell dynamics at all

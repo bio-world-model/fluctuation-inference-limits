@@ -1,0 +1,248 @@
+{
+  "generated_utc": "2026-12-28T16:02:33Z",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.9"
+  },
+  "argv": [
+    "reproduce_illustrations.py",
+    "--all",
+    "--outdir",
+    "output"
+  ],
+  "files": [
+    {
+      "path": "figures/figure1_photometry_column.pdf",
+      "sha256": "c7905462adeb3d473d675c07777e1fb201d82270218bd2e4fa1acec6dd5a0689",
+      "bytes": 90763
+    },
+    {
+      "path": "figures/figure1_photometry_column.png",
+      "sha256": "efd864a63b99a86a728f1de8c7af5d13365a1d67cb4ddcdf2eb58a7648cad8d2",
+      "bytes": 97093
+    },
+    {
+      "path": "figures/figure2_photometry.pdf",
+      "sha256": "fd80c31ebcab9059fa9e7699bdd495074a63ae0950f74c6c621cec1340057829",
+      "bytes": 95520
+    },
+    {
+      "path": "figures/figure2_photometry.png",
+      "sha256": "4e03a31f546f0f637607459d248cb07756f0ecf6e5da8a1dd9edbb95ce2ff1e3",
+      "bytes": 107632
+    },
+    {
+      "path": "figures/graphical_abstract_curves.tex",
+      "sha256": "98f055fda28c2e2c90ffe2f50d2d72b254bbba643d3dfd214f760d580cef3c48",
+      "bytes": 19341
+    },
+    {
+      "path": "logs/run.log",
+      "sha256": "772edca7fa6ab79b46958a431b9c99cdcbca805750b0633a2b5cd569ea68e066",
+      "bytes": 39118
+    },
+    {
+      "path": "source_data/C10_basis_freedom.csv",
+      "sha256": "eca2a379174199ddc8736a4aa0eee67893c08ef2c29dafa5588f62e69f8672d9",
+      "bytes": 293
+    },
+    {
+      "path": "source_data/C11_rank_deficiency.csv",
+      "sha256": "9182e7b6ae47930d45148e3ed9173dd5e7db94773a1a60119f6341b84dff3e9a",
+      "bytes": 911
+    },
+    {
+      "path": "source_data/C12_anisotropy_edge_support.csv",
+      "sha256": "590bdb75dcf1e2c0173f5046fe1b61441195153274848062bda850c3951a7cff",
+      "bytes": 263
+    },
+    {
+      "path": "source_data/C13_ridge_sweep.csv",
+      "sha256": "d389e2fe1ed65ca4789b4a4fe7e224e756085964b5d36f935275135921148fd3",
+      "bytes": 292
+    },
+    {
+      "path": "source_data/C13_structural_deficiency.csv",
+      "sha256": "d676b84a87f3d14238c00a95d101a16ce7b6883e22901822a291cc5672cf51ab",
+      "bytes": 162
+    },
+    {
+      "path": "source_data/C14_stratification.csv",
+      "sha256": "2c1e15b50ee822d3ce27fe662c525e0095db017720996f662856a920fe53c984",
+      "bytes": 1470
+    },
+    {
+      "path": "source_data/C15_graph_conditioning.csv",
+      "sha256": "d5a4c4d25b40461a079831581915013b0a8f97b2974f1629ab5f1032c994ed28",
+      "bytes": 427
+    },
+    {
+      "path": "source_data/C1_anisotropy_index_cdf.csv",
+      "sha256": "62c8428cd59e046aba9e3e605f3c2cf9900e979786bab5a1a20858b61d0d4abc",
+      "bytes": 2826
+    },
+    {
+      "path": "source_data/C2_gauge_family.csv",
+      "sha256": "7b5ae1e1567977eb73fb3ab47eb5a12bdc45ca0667129fee5f8208aab8c51c96",
+      "bytes": 381
+    },
+    {
+      "path": "source_data/C3_corollaryS4.csv",
+      "sha256": "efe01b130826557d5aecb3d5ea6f4c27992b9237d1574116ec4b9f196b2be6b8",
+      "bytes": 357
+    },
+    {
+      "path": "source_data/C3_forcing_models.csv",
+      "sha256": "7c767d9e3e8bb5b54bef5d2f5e44a4e32a8b5d85dba7a9687cf9cc5bd93be9a8",
+      "bytes": 235
+    },
+    {
+      "path": "source_data/C3_spearman_curve.csv",
+      "sha256": "6ded48c5176af25b9155d4bf213b2765230fbc1bd59012346b08432e9602e5f9",
+      "bytes": 279
+    },
+    {
+      "path": "source_data/C3_spearman_draws.csv",
+      "sha256": "d0388b84b542c63710a324781637c8f265a638db96a2eff7d97101faa81dd68c",
+      "bytes": 41778
+    },
+    {
+      "path": "source_data/C4_ordering_trials.csv",
+      "sha256": "3d2f2f442c50b0edaee065e6d5a3e4325852a2293dbe3100d5e1fe472e8b0f0e",
+      "bytes": 24403
+    },
+    {
+      "path": "source_data/C5_autocorrelation.csv",
+      "sha256": "2c03473e6b64f6bd812e97d16f7de30eb325d6da45f1ad40b33d58936bde55be",
+      "bytes": 4410
+    },
+    {
+      "path": "source_data/C6_detailed_balance.csv",
+      "sha256": "e6943c01f7a4f0cdf8f1faab26d01012709920cb5a2ec32cffbc90ec4eaf4596",
+      "bytes": 29579
+    },
+    {
+      "path": "source_data/C7_summary.csv",
+      "sha256": "79cfadbed27cfcf17e9577423e4f57522de2d2569c0c13f7bee3a1f3c0a81b81",
+      "bytes": 196
+    },
+    {
+      "path": "source_data/C8_aliasing_autocovariance.csv",
+      "sha256": "ce5e53c0a6fb8065ab7ea4f5b0dc24cc85f5ea19120c7ad896ee8d0d98f5ea13",
+      "bytes": 15640
+    },
+    {
+      "path": "source_data/C9_marginal_autocovariance.csv",
+      "sha256": "4eebec4454494e0a29f9d026bf10cef8111d93bcea0da1f605f1b622ecc63487",
+      "bytes": 34138
+    },
+    {
+      "path": "source_data/C9_simulated_autocovariance.csv",
+      "sha256": "0835d6093f23a9288d1f3630095bb1b98d3d57bff1bf395a974a2b0dfeb185f7",
+      "bytes": 14721
+    },
+    {
+      "path": "source_data/W2_design_matched_reference.csv",
+      "sha256": "a67cfee5846e4171256c58556473eaf0b992ce4637adc047fda83b3cebcb5c5f",
+      "bytes": 354
+    },
+    {
+      "path": "source_data/W2_realisations.csv",
+      "sha256": "c3c457112dada08a65fc0e382f5fcd3c63599bf637f3b45d6060ff1669b0009a",
+      "bytes": 21033
+    },
+    {
+      "path": "source_data/W3_corrected_reference.csv",
+      "sha256": "dacb448a0155c6d25c96b910270fa4142101323a07c68f9d04434bfdcbe5de10",
+      "bytes": 300
+    },
+    {
+      "path": "source_data/W3_count_thinning.csv",
+      "sha256": "df96594a4f965f3097521260a0e19cb74dc1f49866df716db2161b3e3d0182d8",
+      "bytes": 1184
+    },
+    {
+      "path": "source_data/W3_datasets.csv",
+      "sha256": "b90a8a861ad2ed9fe1ef22c439a810c9a627cc558c32630178306720e2ebe074",
+      "bytes": 38905
+    },
+    {
+      "path": "source_data/figure2_power_spectra.csv",
+      "sha256": "7fc8f7a08173b25b128ae2f2170320103a4612d747707fe01f93285fd0c449c2",
+      "bytes": 95797
+    },
+    {
+      "path": "source_data/figure_graphical_abstract_spectra.csv",
+      "sha256": "17af5d01f9884191e884eaa83459752aa6c8f0ecc68b548918ec0c9805e325e3",
+      "bytes": 124183
+    },
+    {
+      "path": "source_data/selftest_results.csv",
+      "sha256": "8d62288c3b195fa1b11f9e336fe276c94a6324ff3a74bd9c51527aee28253584",
+      "bytes": 2036
+    },
+    {
+      "path": "source_data/sensitivity_C1_flux_spread.csv",
+      "sha256": "c8595d8a07057e9dd8c6d43888559ad8e17323a10d2ef14b9baccd63550565b4",
+      "bytes": 183
+    },
+    {
+      "path": "source_data/sensitivity_C3_ensembles.csv",
+      "sha256": "d6ea6435969f5d81583aa44aca25050c6b2f5455d7cd96389692449661ffa6ff",
+      "bytes": 1762
+    },
+    {
+      "path": "source_data/sensitivity_C3_sigma_q.csv",
+      "sha256": "a357e420811e2a0587571d7b2f021dcf5880bd6b399a85dbd534b2d5f9d211bf",
+      "bytes": 261
+    },
+    {
+      "path": "source_data/sensitivity_C4_ensembles.csv",
+      "sha256": "df218e297e301d7fd96c66d2e5969a29848095c46dc72b8af6454697d2ae188b",
+      "bytes": 257
+    },
+    {
+      "path": "source_data/table1_temporal_regimes.csv",
+      "sha256": "0d0f74f156fb8b1484aa10d62fb9c5ef02d4ab7d6b4a0fa3326674577dea24f5",
+      "bytes": 766
+    },
+    {
+      "path": "source_data/table2_method_comparison_main.csv",
+      "sha256": "44c8429a61473182ab04d8463f8c9183070da64fece97b8226d8659dde17ccc8",
+      "bytes": 1789
+    },
+    {
+      "path": "source_data/tableS1_heterogeneity.csv",
+      "sha256": "4429241de076385202122318e98bd6c8b531a3921d945bf000897ead55a85807",
+      "bytes": 1175
+    },
+    {
+      "path": "source_data/tableS2_method_comparison_extended.csv",
+      "sha256": "b026a121a719f54808a92d7e29e8527fcbc2628eb212c807c95c605096947b95",
+      "bytes": 4096
+    },
+    {
+      "path": "source_data/worked_example_bootstrap.csv",
+      "sha256": "3b42933d5b1cc2b89224142bfbd03006628db4776594550a6651e4f46af485c4",
+      "bytes": 37724
+    },
+    {
+      "path": "source_data/worked_example_descriptor.csv",
+      "sha256": "2d01b4724a570b7008771a9935b97ad117db2d2c02d8d6e3c2214923c93a4a01",
+      "bytes": 444
+    },
+    {
+      "path": "source_data/worked_example_observed_dataset.csv",
+      "sha256": "46195683800950adbfda1f69414250215b27a0fa4ac0754ba5451bb7bc3c1a02",
+      "bytes": 494488
+    },
+    {
+      "path": "values.json",
+      "sha256": "51d4a09ed581019f9d759b5930df8c763a4fb3f060e140b79245fe37727d6803",
+      "bytes": 20142
+    }
+  ]
+}

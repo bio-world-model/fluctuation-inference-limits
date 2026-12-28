@@ -1,0 +1,7 @@
+approach,usual_treatment,consequence_and_remedy
+Equal-time inverse Jacobian,Usually not addressed,C_cs is inflated by Cov_eta(x*) and relaxation rates are displaced (Theorem S6.3); stratification possible; depth does not help
+Lagged OU inference,Depends on implementation,"Longitudinal data measure within-cell covariance directly, so the decomposition problem does not arise; hidden states remain"
+Metabolic labeling,Stratification possible,"The labeled fraction is measured per cell, so subpopulations can be analyzed separately; rates remain in absolute units"
+RNA-velocity Jacobian,Requires an approximately homogeneous state,A mixture violates the assumption underlying both C-hat and M-hat; modular and Bayesian formulations address this partially (Aivazidis et al. 2025; Zhang et al. 2026)
+Precision-matrix topology,Limited,"Mixtures generate correlations unrelated to conditional dependence, producing spurious edges independently of anisotropy"
+Bursting-model fitting,Mixture-aware variants exist,Finite-mixture and hierarchical formulations are established; identifiability of the components is the limiting factor (Gu et al. 2025; Grima and Esmenjaud 2023)

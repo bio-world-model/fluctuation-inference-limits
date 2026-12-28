@@ -1,0 +1,4 @@
+quantity,truth,R_median_abs_error,abs_error_p95,bootstrap_95pct_coverage
+"Re lambda_1 (slowest, real)",-0.248302278934,0.167198631232,0.628214221805,0.97
+Re lambda_2 (complex pair),-1.2498115627,0.119387388761,0.325262578366,0.975
+|Im lambda_2|,0.993114266009,0.105793862941,0.352890188423,0.965
