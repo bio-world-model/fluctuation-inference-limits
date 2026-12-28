@@ -1,5 +1,7 @@
 # What fluctuation-based inference of gene-regulatory dynamics can and cannot deliver: reproduction code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25725536.svg)](https://doi.org/10.5281/zenodo.25725536)
+
 This repository regenerates every number, table and figure in the paper
 *What Fluctuation-Based Inference of Gene-Regulatory Dynamics Can and Cannot
 Deliver* by Aleksandar Milinković, and in its Supplementary Material. The paper
@@ -165,9 +167,13 @@ A. Milinković, "What fluctuation-based inference of gene-regulatory dynamics
 can and cannot deliver," manuscript under review at *IEEE Transactions on
 Computational Biology and Bioinformatics*, 2026.
 
-<!-- After the first Zenodo release, add its DOI here, for example:
-Archived release: https://doi.org/10.5281/zenodo.XXXXXXX
-On publication, replace the citation above with the published reference. -->
+and the archived release of the code used for it:
+
+A. Milinković, "Reproduction code for 'What fluctuation-based inference of
+gene-regulatory dynamics can and cannot deliver'," v1.0.0, Zenodo, 2026. doi:
+[10.5281/zenodo.25725536](https://doi.org/10.5281/zenodo.25725536)
+
+<!-- On publication, replace the paper's citation above with the published reference. -->
 
 ## License
 
