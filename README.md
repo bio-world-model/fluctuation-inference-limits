@@ -1,7 +1,5 @@
 # What fluctuation-based inference of gene-regulatory dynamics can and cannot deliver: reproduction code
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25725536.svg)](https://doi.org/10.5281/zenodo.25725536)
-
 This repository regenerates every number, table and figure in the paper
 *What Fluctuation-Based Inference of Gene-Regulatory Dynamics Can and Cannot
 Deliver* by Aleksandar Milinković, and in its Supplementary Material. The paper
@@ -34,6 +32,7 @@ The results are written to `output/`. To check them, compare
 | `requirements-lock.txt` | The pinned environment that produced every reported value |
 | `requirements.txt` | Minimum versions only |
 | `reference_output/` | The complete output of the run behind the paper |
+| `CITATION.cff` | Citation metadata, used by GitHub and Zenodo |
 | `LICENSE` | MIT license |
 
 ## Requirements
@@ -85,7 +84,11 @@ Everything is written under `--outdir`.
 | `manifest.json` | SHA-256 digest of every file written, with the environment record |
 
 The table files reproduce the printed text tables of the Supplementary
-Material in plain ASCII, with citations given as author and year.
+Material in plain ASCII, with citations given as author and year. Two file
+names do not follow the manuscript's table numbers:
+`table1_temporal_regimes.csv` holds Supplementary Table S3, and
+`table2_method_comparison_main.csv` a four-column subset of Supplementary
+Table S2.
 
 ## Calculations
 
@@ -130,8 +133,8 @@ Source data files of particular interest:
 ## Checking a run
 
 Under the pinned environment every value in a new `values.json` agrees with
-`reference_output/values.json`, apart from residuals reported at machine
-precision. This also holds across the BLAS kernels that OpenBLAS selects for
+`reference_output/values.json` up to differences at machine precision (of
+order 1e-15). This also holds across the BLAS kernels that OpenBLAS selects for
 different processors (checked with `OPENBLAS_CORETYPE` set to Haswell, SkylakeX
 and Zen). Figure files differ between runs only in embedded metadata such as
 the creation date.
@@ -170,8 +173,9 @@ Computational Biology and Bioinformatics*, 2026.
 and the archived release of the code used for it:
 
 A. Milinković, "Reproduction code for 'What fluctuation-based inference of
-gene-regulatory dynamics can and cannot deliver'," v1.0.0, Zenodo, 2026. doi:
-[10.5281/zenodo.25725536](https://doi.org/10.5281/zenodo.25725536)
+gene-regulatory dynamics can and cannot deliver'," v1.0.1, Zenodo, 2026.
+
+Each release is archived on Zenodo under its own DOI.
 
 <!-- On publication, replace the paper's citation above with the published reference. -->
 

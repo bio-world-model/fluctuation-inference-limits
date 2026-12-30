@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-28T16:02:33Z",
+  "generated_utc": "2026-12-30T14:40:14Z",
   "environment": {
     "python": "3.13.18",
     "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
@@ -16,7 +16,7 @@
   "files": [
     {
       "path": "figures/figure1_photometry_column.pdf",
-      "sha256": "c7905462adeb3d473d675c07777e1fb201d82270218bd2e4fa1acec6dd5a0689",
+      "sha256": "785f6ca7a00e106e53b721089981e4867fceb48861c808583a0be44166abec76",
       "bytes": 90763
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "path": "figures/figure2_photometry.pdf",
-      "sha256": "fd80c31ebcab9059fa9e7699bdd495074a63ae0950f74c6c621cec1340057829",
+      "sha256": "5e6c11686d46c43e32c70044415ebac8fe9aa0905876dc616ef48054180ec4b6",
       "bytes": 95520
     },
     {
@@ -41,8 +41,8 @@
     },
     {
       "path": "logs/run.log",
-      "sha256": "772edca7fa6ab79b46958a431b9c99cdcbca805750b0633a2b5cd569ea68e066",
-      "bytes": 39118
+      "sha256": "4bbc3a8d95ea266237f092cd7684696e53daefb8d55632e56216446b8fe7dd66",
+      "bytes": 39100
     },
     {
       "path": "source_data/C10_basis_freedom.csv",
@@ -241,7 +241,7 @@
     },
     {
       "path": "values.json",
-      "sha256": "51d4a09ed581019f9d759b5930df8c763a4fb3f060e140b79245fe37727d6803",
+      "sha256": "955629d4fea342b37456c926af6b686d6d62104474996e943d0b1053583723e4",
       "bytes": 20142
     }
   ]

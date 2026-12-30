@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: >-
+  Reproduction code for 'What fluctuation-based inference of
+  gene-regulatory dynamics can and cannot deliver'
+abstract: >-
+  Regenerates every number, table and figure of the paper "What
+  Fluctuation-Based Inference of Gene-Regulatory Dynamics Can and Cannot
+  Deliver" and of its Supplementary Material, writes machine-readable source
+  data, and runs 22 numerical self-tests of the identities the paper uses. All
+  results are calculations on synthetic systems; no experimental dataset is
+  analyzed.
+authors:
+  - family-names: Milinković
+    given-names: Aleksandar
+    affiliation: "School of Computing, Union University, Belgrade, Serbia"
+version: 1.0.1
+license: MIT
+repository-code: "https://github.com/bio-world-model/fluctuation-inference-limits"
+keywords:
+  - gene regulatory networks
+  - single-cell RNA sequencing
+  - linear noise approximation
+  - Lyapunov equation
+  - identifiability
+  - reproducibility

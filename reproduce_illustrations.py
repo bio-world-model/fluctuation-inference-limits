@@ -10,17 +10,16 @@ machine-readable source data for:
     "What fluctuation-based inference of gene-regulatory dynamics can and
      cannot deliver"
     IEEE Transactions on Computational Biology and Bioinformatics, Short Paper,
-    and its Supplementary Material (revised version).
+    and its Supplementary Material.
 
     Numbering used in the printed log follows the TCBB manuscript: main-text
     Sections I-VIII, Tables I-IV and Fig. 1; Supplementary Notes S1-S15
-    (calculations: Note S15), Tables S1-S6 and Figs. S1-S2. Output file names
-    are unchanged from the earlier version. Calculations added in the revision:
-    W3 (count sampling), the C13 ridge sweep, the C3 directed control, the W2
-    coverage columns; C14 was rebuilt (the earlier version is withdrawn).
+    (calculations: Note S15), Tables S1-S7 and Figs. S1-S2. Two output file
+    names do not follow this numbering: table1_temporal_regimes.csv holds
+    Supplementary Table S3, and table2_method_comparison_main.csv a four-column
+    subset of Supplementary Table S2.
 
 All results are ILLUSTRATIVE CALCULATIONS ON SYNTHETIC SYSTEMS.
-They are not empirical validation of any method.
 
 Requirements : see requirements.txt / requirements-lock.txt
 Usage        : python3 reproduce_illustrations.py --all
@@ -29,9 +28,10 @@ Usage        : python3 reproduce_illustrations.py --all
                python3 reproduce_illustrations.py --figures
                python3 reproduce_illustrations.py --tables
                python3 reproduce_illustrations.py --test
-Runtime      : --all completed in 470 s wall-clock, 259 MB peak resident,
-               on one core of an Intel Xeon processor @ 2.10 GHz under Python 3.13.18,
-               numpy 2.4.4, scipy 1.17.1, matplotlib 3.10.9. Most of it is the
+Runtime      : --all takes about 8 minutes and about 260 MB of memory on one
+               core of an Intel Xeon processor @ 2.10 GHz under Python 3.13.18,
+               numpy 2.4.4, scipy 1.17.1, matplotlib 3.10.9; the reference run
+               is recorded in reference_output/run_time.txt. Most of it is the
                coverage loops of W2 and W3 (200 datasets x 400 bootstrap
                resamples each). No step is parallelised.
 Determinism  : every value is independent of the BLAS kernels OpenBLAS selects
@@ -578,10 +578,8 @@ def C3_precision_matrix(seed=5, sigma=1.0, gamma=0.3):
     write_csv("C3_spearman_draws.csv", ["draw", "spearman_rho"],
               [(i, float(r)) for i, r in enumerate(rhos)])
 
-    # ---- the full sigma_q curve quoted as a table in the main text.
-    #      Previously only sigma_q = 1.5 was reported here and the endpoints
-    #      appeared in the sensitivity sweep; the whole curve is emitted now so
-    #      the table has a single source.
+    # ---- the full sigma_q curve quoted as a table in the main text, emitted
+    #      here as a whole so that the table has a single source.
     curve = []
     for sq in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0):
         if sq == 0.0:
@@ -1540,7 +1538,7 @@ def C13_structural_deficiency(p=200, prob=0.03,
 
 
 # ==========================================================================
-#  C14  --  stratification against an N-matched null (rebuilt in the revision)
+#  C14  --  stratification against an N-matched null
 # ==========================================================================
 
 def C14_stratification_null(n_total=375, n_genes=12, n_strata=6,
@@ -1550,10 +1548,10 @@ def C14_stratification_null(n_total=375, n_genes=12, n_strata=6,
     The ground truth is a REVERSIBLE generator with well-separated relaxation
     rates, J = -U diag(k) U^T with k log-spaced on [0.3, 3] and Q = I, so the
     reversible reconstruction J_hat = -Q C^{-1} / 2 is exact for a homogeneous
-    population. (The version of this calculation in the first submission used
-    J = A - A^T - 1.4 I, whose relaxation rates are all equal to 1.4, so its
-    "true rates" were rounding noise and its alignment statistic depended on
-    the NumPy release; that version is withdrawn.) Cells fall into strata that
+    population. (The rates must be distinct: the statistic compares sorted
+    rates, and with equal rates, as for J = A - A^T - 1.4 I, whose relaxation
+    rates are all 1.4, their order would be set by rounding noise and the
+    statistic would depend on the NumPy release.) Cells fall into strata that
     share J but differ in steady state by offsets of standard deviation h; h = 0
     is the homogeneous control.
 
@@ -1732,8 +1730,9 @@ def W2_design_matched_reference(n=4, r=2, n_cells=4000, n_rep=200, tau=0.25,
     known. Reported for every field of main-text Table III: the median and the
     95th percentile of |estimate - truth|, and the empirical coverage of the
     95% percentile-bootstrap intervals that W1 reports (n_boot resamples per
-    realisation, drawn from a separate random stream so that the realisations
-    themselves are unchanged from the earlier version of this calculation).
+    realisation, drawn from a random stream separate from the one that
+    generates the realisations, so that the realisations do not depend on the
+    bootstrap settings).
     """
     from scipy.linalg import logm
     rng = np.random.default_rng(seed)
@@ -2445,9 +2444,9 @@ def make_figures():
 
 # TCBB numbering: Supplementary Table S3 = temporal regimes; Supplementary
 # Table S1 = heterogeneity by method family; Supplementary Table S2 = the
-# extended 7-column method comparison. The file names keep the numbering of an
-# earlier draft (table1_* = Table S3; table2_* = a 4-column subset of Table S2)
-# so that previously deposited outputs stay comparable.
+# extended 7-column method comparison. Two file names do not follow this
+# numbering: table1_* holds Table S3, and table2_* a 4-column subset of
+# Table S2.
 #
 # The text below reproduces the printed tables word for word, in ASCII: math is
 # written out (tau_mode, Cov_eta(x*)), citations are given as author and year,
@@ -2564,8 +2563,8 @@ TABLE_S2_METHOD_COMPARISON = [
      "2017); pseudotime is not a clock (Note S10)"),
 ]
 
-# Four-column subset of Supplementary Table S2 (main-text Table 2 of the
-# earlier draft; not a separate table in the TCBB draft).
+# Four-column subset of Supplementary Table S2 (not a separate table in the
+# manuscript).
 TABLE2_METHOD_COMPARISON_MAIN = [
     (r[0], r[2], r[4], r[6]) for r in TABLE_S2_METHOD_COMPARISON
 ]
@@ -2597,8 +2596,8 @@ TABLE_S1_HETEROGENEITY = [
 def make_tables():
     """Emit machine-readable source data for every table in the article.
 
-    File names keep the numbering of the earlier draft; in the TCBB draft
-    table1_* is Supplementary Table S3 and table2_* is a four-column subset of
+    Two file names do not follow the manuscript's numbering: table1_* is
+    Supplementary Table S3 and table2_* is a four-column subset of
     Supplementary Table S2.
     """
     _p(); _p(RULE); _p("TABLES"); _p(RULE)
@@ -2988,7 +2987,7 @@ def main():
 
     _p(RULE)
     _p("Reproduction package for: A. Milinkovic,")
-    _p("IEEE TCBB Short Paper and Supplementary Material (revised version).")
+    _p("IEEE TCBB Short Paper and Supplementary Material.")
     _p("All results are illustrative calculations on synthetic systems.")
     _p(RULE)
 

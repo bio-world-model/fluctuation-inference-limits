@@ -1,6 +1,6 @@
 ==========================================================================
 Reproduction package for: A. Milinkovic,
-IEEE TCBB Short Paper and Supplementary Material (revised version).
+IEEE TCBB Short Paper and Supplementary Material.
 All results are illustrative calculations on synthetic systems.
 ==========================================================================
 
@@ -21,7 +21,7 @@ nu = [v1, -v1, v2, -v2] with v1 = (1,1)^T, v2 = (1,-1)^T  (stoichiometry)
     P(anisotropy index < 0.10) = 0.1100
     median anisotropy index    = 0.4390
     (exact-equality count 0; NOT interpreted -- probability zero)
-  [C1 completed in 0.28 s]
+  [C1 completed in 0.34 s]
 
 ==========================================================================
 C2  Gauge freedom: identical (C,Q), different spectra
@@ -50,7 +50,7 @@ C2  Gauge freedom: identical (C,Q), different spectra
     s =  20.0 :  4.062500   (tr C = 4.062500)
   -> equal to machine-level quadrature accuracy: the shaded areas of the
      graphical abstract are equal by construction, not by drawing.
-  [C2 completed in 0.23 s]
+  [C2 completed in 0.67 s]
 
 ==========================================================================
 C3  Precision matrix vs graph Laplacian under four forcing models
@@ -99,7 +99,7 @@ C3  Precision matrix vs graph Laplacian under four forcing models
      and the covariance ORDERING requires isotropy. Without commutation none
      survives. Under GENERIC anisotropy the precision matrix is not a
      reliable proxy for network topology.
-  [C3 completed in 2.63 s]
+  [C3 completed in 3.95 s]
 
 ==========================================================================
 C4  Direction of cross-sectional bias: reversible vs non-reversible
@@ -119,7 +119,7 @@ C4  Direction of cross-sectional bias: reversible vs non-reversible
     J_hat = [[-0.5, 0.4], [-0.4, -2.0]],  spectrum = [-1.8844 -0.6156]  (real and distinct)
     -> what fails for A != 0 is the GUARANTEE of symmetrisability, not
        symmetrisability in every instance.
-  [C4 completed in 0.04 s]
+  [C4 completed in 0.05 s]
 
 ==========================================================================
 C5  Birth-death worked example (Gillespie)
@@ -130,7 +130,7 @@ C5  Birth-death worked example (Gillespie)
   predicted decay = beta = 3.000   measured = 2.974
   recovered alpha = beta * mean = 59.4   (true 60.0)
   -> only the TIMESCALE separates synthesis from degradation.
-  [C5 completed in 0.31 s]
+  [C5 completed in 0.44 s]
 
 ==========================================================================
 C6  Detailed balance of a 1-D birth-death process
@@ -143,7 +143,7 @@ C6  Detailed balance of a 1-D birth-death process
   positive control, 3-state asymmetric cycle: net currents [-0.5 -0.5 -0.5]
      -> nonzero. Turnover alone does not break detailed balance; a
         failure of the drift/diffusion compatibility condition does.
-  [C6 completed in 0.00 s]
+  [C6 completed in 0.05 s]
 
 ==========================================================================
 C7  Schur reduction: what closure actually requires
@@ -192,7 +192,7 @@ C8  Aliasing of the lagged-covariance inverse
      5.83. Only J1 lies in the admissible set.
      The frequency condition is an ASSUMPTION about the system, not a
      property the data can certify.
-  [C8 completed in 0.02 s]
+  [C8 completed in 0.11 s]
 
 ==========================================================================
 C9  Marginal closure with T12 != 0 (T12 = 0 is not necessary)
@@ -249,7 +249,7 @@ C11  Sampling rank deficiency: which remedy applies (Section V)
      above chance: it is well conditioned but answers the wrong question.
      Only shrinkage is usable there. The treatments converge as N/n grows
      (within 0.003 of one another at N/n = 5).
-  [C11 completed in 20.46 s]
+  [C11 completed in 20.83 s]
 
 ==========================================================================
 C12  Anisotropy vs edge support in the population limit (Section IV)
@@ -268,7 +268,7 @@ C12  Anisotropy vs edge support in the population limit (Section IV)
      Edge SUPPORT is far more robust to anisotropy than either the exact
      affine relation or the modal-variance ordering (C3). The verdict on
      the third question is correspondingly weaker.
-  [C12 completed in 9.69 s]
+  [C12 completed in 9.27 s]
 
 ==========================================================================
 C13  Structural rank deficiency: the pseudo-inverse is correct
@@ -297,7 +297,7 @@ C13  Structural rank deficiency: the pseudo-inverse is correct
     lambda 0.02    1/(lambda n) =  0.250   AUROC |Theta| 1.000   AUROC -Theta 1.000
     lambda 0.05    1/(lambda n) =  0.100   AUROC |Theta| 1.000   AUROC -Theta 1.000
     lambda 0.1     1/(lambda n) =  0.050   AUROC |Theta| 1.000   AUROC -Theta 1.000
-  [C13 completed in 0.27 s]
+  [C13 completed in 0.28 s]
 
 ==========================================================================
 C14  Stratification against an N-matched null (Notes S6, S15)
@@ -347,7 +347,7 @@ C14  Stratification against an N-matched null (Notes S6, S15)
      N-matched null; with heterogeneity, random subsets of the same size
      beat the pooled estimate as well, and only the N-matched null
      separates a stratification that helps from smaller samples.
-  [C14 completed in 2.35 s]
+  [C14 completed in 2.38 s]
 
 ==========================================================================
 C15  Graph conditioning as a validity-domain axis (Section V)
@@ -370,7 +370,7 @@ C15  Graph conditioning as a validity-domain axis (Section V)
      costs is dynamic range: the dense graph at N=6000 reaches 1.997,
      still 2.5x BELOW what the sparse graph reaches at N=375 (4.907).
      A 16x increase in cells does not recover what density costs.
-  [C15 completed in 0.81 s]
+  [C15 completed in 1.03 s]
 
 ==========================================================================
 W1  Worked example of a spectral-descriptor report (Section VII-D)
@@ -424,7 +424,7 @@ W1  Worked example of a spectral-descriptor report (Section VII-D)
   principal-log domain: 0 of 401 matrices R(tau) C^-1 had an eigenvalue
     on the closed negative real axis (bootstrap resamples among them are
     discarded; point estimates are reported in the counts above)
-  [W1 completed in 1.03 s]
+  [W1 completed in 1.06 s]
 
 ==========================================================================
 W2  Design-matched reference and interval coverage (Sections VII-C, VII-D)
@@ -450,7 +450,7 @@ W2  Design-matched reference and interval coverage (Sections VII-C, VII-D)
   principal-log domain: 0 of 80200 matrices R(tau) C^-1 had an eigenvalue
     on the closed negative real axis (bootstrap resamples among them are
     discarded; point estimates are reported in the counts above)
-  [W2 completed in 195.46 s]
+  [W2 completed in 196.51 s]
 
 ==========================================================================
 W3  The descriptor under count sampling (Section VII-D)
@@ -509,7 +509,7 @@ W3  The descriptor under count sampling (Section VII-D)
      a static heterogeneity aligned with total abundance, i.e. with the
      slowest (pool) mode; the full observation model removes the bias but
      leaves the slowest rate poorly resolved at these designs (large R).
-  [W3 completed in 209.74 s]
+  [W3 completed in 240.22 s]
 
 ==========================================================================
 SENSITIVITY SWEEPS (Supplementary Note S15)
